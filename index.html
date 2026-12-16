@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maryam Saray — Premium Restoran</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 18% 12%, #13296e 0%, #071030 52%, #030614 100%);
+      --surface: rgba(10, 22, 62, 0.86);
+      --surface-strong: rgba(8, 17, 48, 0.96);
+      --border: rgba(56, 189, 248, 0.32);
+      --gold-border: rgba(212, 175, 55, 0.55);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #2589ff;
+      --accent-glow: rgba(37, 137, 255, 0.45);
+      --gold: #d4af37;
+      --gold-bright: #f5de8a;
+      --card-shadow: 0 18px 45px rgba(0, 0, 0, 0.48);
+    }
+
+    body.day-mode {
+      --bg-grad: linear-gradient(135deg, #091b54 0%, #14368c 45%, #8f6b14 84%, #d4af37 100%);
+      --surface: rgba(255, 251, 235, 0.94);
+      --surface-strong: rgba(255, 253, 244, 0.98);
+      --border: rgba(13, 35, 102, 0.22);
+      --gold-border: rgba(184, 134, 11, 0.68);
+      --text: #091847;
+      --muted: #394b78;
+      --accent: #12399c;
+      --accent-glow: rgba(212, 175, 55, 0.42);
+      --gold: #a37409;
+      --gold-bright: #d4af37;
+      --card-shadow: 0 16px 38px rgba(9, 24, 71, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 1000;
+      padding: 0 14px;
+    }
+
+    .navbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: var(--surface-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--card-shadow), 0 0 24px var(--accent-glow);
+      border-radius: 22px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .logo-frame {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1d3b9e, #071033);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: #f5e096;
+    }
+
+    .brand-title h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-title span {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #2b95ff 0%, #1562d6 100%);
+      color: #fff;
+      box-shadow: 0 4px 18px var(--accent-glow);
+    }
+
+    body.day-mode .nav-btn.active {
+      background: linear-gradient(135deg, #0d2366 0%, #1a3ea8 100%);
+      color: #f5de8a;
+    }
+
+    .nav-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: -11px;
+      left: 20%;
+      width: 60%;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-group {
+      display: flex;
+      background: rgba(128, 128, 128, 0.14);
+      border: 1px solid var(--gold-border);
+      border-radius: 11px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, #ebd075, #b88919);
+      color: #050b24;
+    }
+
+    .mode-btn {
+      border: 1px solid var(--gold-border);
+      background: var(--surface);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .burger {
+      display: none;
+      border: 1px solid var(--gold-border);
+      background: var(--surface);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 900px) {
+      .burger { display: flex; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        background: var(--surface-strong);
+        border: 1px solid var(--gold-border);
+        border-radius: 20px;
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        display: none;
+        box-shadow: var(--card-shadow);
+      }
+      .nav-links.open { display: flex; }
+      .nav-btn { text-align: left; width: 100%; }
+      .nav-btn.active::after { display: none; }
+    }
+
+    .main-stage {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 16px;
+    }
+
+    .view-screen {
+      display: none;
+    }
+
+    .view-screen.active {
+      display: block;
+    }
+
+    .portfolio-card {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--card-shadow);
+      border-radius: 30px;
+      padding: clamp(28px, 4vw, 44px) clamp(18px, 3.5vw, 34px);
+      text-align: center;
+      max-width: 1080px;
+      margin: 6px auto;
+    }
+
+    .hero-logo-ring {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1d3b9e, #071033);
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-logo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-logo-ring span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #f5e096;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 99px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .portfolio-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 4.4vw, 44px);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .portfolio-card p {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+      max-width: 600px;
+      margin: 0 auto 26px;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      text-align: left;
+      align-items: stretch;
+    }
+
+    @media (max-width: 980px) {
+      .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 540px) {
+      .portal-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .portal-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 18px;
+      text-decoration: none;
+      border: 1px solid var(--gold-border);
+      background: var(--surface-strong);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      min-width: 0;
+      min-height: 76px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .portal-btn:hover {
+      border-color: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+    }
+
+    .portal-btn.primary-menu {
+      background: linear-gradient(135deg, #ebd075 0%, #b88919 100%);
+      color: #050b24;
+      border: none;
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.36);
+    }
+
+    .portal-btn.primary-menu small { color: #091847; }
+
+    .p-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .primary-menu .p-icon {
+      background: rgba(5, 11, 36, 0.14);
+      border-color: rgba(5, 11, 36, 0.2);
+    }
+
+    .portal-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .portal-btn small {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--gold);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .portal-btn strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .window-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 700;
+    }
+
+    .cat-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, #2589ff, #11205e);
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    body.day-mode .cat-btn.active {
+      background: linear-gradient(135deg, #0d2366, #1b42ad);
+      color: #f5de8a;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--card-shadow);
+      transform: none;
+    }
+
+    .dish-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #0c1b4d;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .dish-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dish-body h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .dish-body p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .dish-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--gold-border);
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--gold);
+    }
+
+    .call-mini {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2b95ff, #1562d6);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    body.day-mode .call-mini {
+      background: linear-gradient(135deg, #0d2366, #1b42ad);
+      color: #f5de8a;
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: var(--card-shadow);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .info-row {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--gold-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .admin-panel-box {
+      background: var(--surface-strong);
+      border: 1px solid var(--gold);
+      border-radius: 26px;
+      padding: 24px;
+      max-width: 740px;
+      margin: 0 auto;
+      box-shadow: var(--card-shadow);
+    }
+
+    .auth-mode-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-border);
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .mode-switch-pill {
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #ebd075, #b88919);
+      color: #050b24;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .tab-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ebd075, #b88919);
+      color: #050b24;
+      border-color: var(--gold);
+    }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .fld {
+      width: 100%;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--gold-border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .upload-zone {
+      display: block;
+      border: 1.5px dashed var(--gold);
+      border-radius: 13px;
+      padding: 12px;
+      text-align: center;
+      font-size: 12.5px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .prev-img {
+      max-width: 130px;
+      max-height: 90px;
+      border-radius: 10px;
+      display: none;
+      margin: 6px auto 10px;
+      object-fit: contain;
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-border);
+      margin-bottom: 8px;
+      background: var(--surface);
+    }
+
+    .list-row img {
+      width: 46px;
+      height: 46px;
+      border-radius: 9px;
+      object-fit: cover;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ebd075 0%, #b88919 100%);
+      color: #050b24;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .btn-sm-edit {
+      background: #2589ff;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sm-del {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .db-status-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 16px 26px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-wrap">
+    <nav class="navbar">
+      <div class="brand" onclick="switchView('view-portfolio')">
+        <div class="logo-frame" id="navLogoBox">
+          <span class="logo-initials">MS</span>
+        </div>
+        <div class="brand-title">
+          <h1>MARYAM SARAY</h1>
+          <span data-i18n="sub">Premium Restoran</span>
+        </div>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><button type="button" class="nav-btn active" id="n-portfolio" onclick="switchView('view-portfolio')" data-i18n="navHome">1. Portfolio</button></li>
+        <li><button type="button" class="nav-btn" id="n-menu" onclick="switchView('view-menu')" data-i18n="navMenu">2. Menyu</button></li>
+        <li><button type="button" class="nav-btn" id="n-location" onclick="switchView('view-location')" data-i18n="navLoc">3. Lokatsiya & Aloqa</button></li>
+        <li><button type="button" class="nav-btn" id="n-admin" onclick="openAdminScreen()" data-i18n="navAdmin">4. Admin Panel</button></li>
+      </ul>
+
+      <div class="controls">
+        <span class="db-status-chip" id="dbSyncBadge" onclick="showDbHelp()" title="Baza holati">Ulanmoqda...</span>
+        <div class="lang-group">
+          <button type="button" class="lang-btn active" id="lang-uz" onclick="setLanguage('uz')">UZ</button>
+          <button type="button" class="lang-btn" id="lang-ru" onclick="setLanguage('ru')">RU</button>
+          <button type="button" class="lang-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+        <button type="button" class="mode-btn" id="themeToggleBtn" onclick="toggleDayNight()" title="Kunduzgi (Oltin/Ko‘k) / Tungi rejim">☀️</button>
+        <button type="button" class="burger" onclick="toggleNav()">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="main-stage">
+
+    <section class="view-screen active" id="view-portfolio">
+      <div class="portfolio-card">
+        <div class="hero-logo-ring" id="heroLogoBox">
+          <span>MS</span>
+        </div>
+
+        <div class="pill-tag" data-i18n="tag">MARYAM SARAY • SAMARQAND</div>
+        <h2 data-i18n="heroTitle">Maryam Saray — Premium Restoran</h2>
+        <p data-i18n="heroDesc">Samarqand shahridagi sara go‘shtli taomlar, milliy va mangal taomlari maskani. Kerakli bo‘limni tanlang:</p>
+
+        <div class="portal-grid">
+          <button type="button" class="portal-btn primary-menu" onclick="switchView('view-menu')">
+            <div class="p-icon">🍽️</div>
+            <div class="portal-text">
+              <small data-i18n="enterMenuSub">Taomlar ro‘yxati</small>
+              <strong data-i18n="enterMenuTitle">Menyuga kirish →</strong>
+            </div>
+          </button>
+
+          <a href="tel:+998776299999" onclick="return handlePhoneClick(event, this)" class="portal-btn" id="portalTelLink">
+            <div class="p-icon">📞</div>
+            <div class="portal-text">
+              <small data-i18n="lblPhone">Qo‘ng‘iroq qilish</small>
+              <strong id="portalTelText">+998 77 629 99 99</strong>
+            </div>
+          </a>
+
+          <a href="https://yandex.ru/maps/org/maryam_saray/91951135961" target="_blank" rel="noopener noreferrer" onclick="safeMapAction(event)" class="portal-btn">
+            <div class="p-icon">📍</div>
+            <div class="portal-text">
+              <small data-i18n="lblLoc">Lokatsiya (Xarita)</small>
+              <strong id="portalLocText">Motrid krug, Metan zapravka</strong>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/maryam_saray_restoran/" target="_blank" rel="noopener noreferrer" class="portal-btn">
+            <div class="p-icon">📸</div>
+            <div class="portal-text">
+              <small>Instagram</small>
+              <strong>@maryam_saray_restoran</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-screen" id="view-menu">
+      <div class="window-topbar">
+        <h2 class="sec-title" data-i18n="menuTitle">Shohona Menyu</h2>
+        <button type="button" class="back-btn" onclick="switchView('view-portfolio')" data-i18n="backHome">← Portfolio oynasiga</button>
+      </div>
+
+      <div class="cat-tabs" id="categoryTabsBar"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section class="view-screen" id="view-location">
+      <div class="info-panel">
+        <div class="window-topbar">
+          <h2 class="sec-title" data-i18n="locPageTitle">📍 Lokatsiya va Aloqa</h2>
+          <button type="button" class="back-btn" onclick="switchView('view-portfolio')" data-i18n="backHome">← Ortga</button>
+        </div>
+
+        <div class="info-row">
+          <span style="color:var(--muted);" data-i18n="lblAddressFull">Manzil va mo‘ljal:</span>
+          <strong id="detailLocText">Samarqand shahri, Motrid krug, Metan zapravka</strong>
+        </div>
+
+        <div class="info-row">
+          <span style="color:var(--muted);" data-i18n="lblPhoneFull">Telefon raqam:</span>
+          <a href="tel:+998776299999" onclick="return handlePhoneClick(event, this)" id="detailTelLink" class="call-mini">📞 +998 77 629 99 99</a>
+        </div>
+
+        <div class="info-row">
+          <span style="color:var(--muted);">Instagram:</span>
+          <a href="https://www.instagram.com/maryam_saray_restoran/" target="_blank" rel="noopener noreferrer" class="call-mini">📸 @maryam_saray_restoran</a>
+        </div>
+
+        <div class="info-row">
+          <span style="color:var(--muted);" data-i18n="lblHours">Ish vaqti:</span>
+          <strong data-i18n="valHours">Har kuni: 10:00 — 23:00</strong>
+        </div>
+
+        <div style="margin-top:20px;">
+          <a href="https://yandex.ru/maps/org/maryam_saray/91951135961" target="_blank" rel="noopener noreferrer" onclick="safeMapAction(event)" class="btn-gold" style="text-decoration:none; display:inline-block;" data-i18n="openYandexBtn">
+            🗺️ Yandex Xaritada Ochish
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-screen" id="view-admin">
+      <div class="admin-panel-box">
+        <div class="window-topbar">
+          <h3 style="color:var(--gold); font-size:21px;">👑 Maryam Saray — Admin Panel</h3>
+          <button type="button" class="back-btn" onclick="exitAdminScreen()">✕ Chiqish</button>
+        </div>
+
+        <div class="auth-mode-banner">
+          <div>
+            <strong id="authModeTitle">🔒 Rejim: Har safar kod so‘rash</strong>
+            <div style="font-size:11.5px; color:var(--muted);" id="authModeDesc">Admin panelga har kirishda parol kiritiladi.</div>
+          </div>
+          <button type="button" class="mode-switch-pill" id="authModeToggleBtn" onclick="toggleAuthPolicy()">
+            Sahifa yangilanguncha kod so‘ramaslikka o‘tish
+          </button>
+        </div>
+
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" id="tBtn1" onclick="openTab('pAdd', this)">+ Taom qo‘shish</button>
+          <button type="button" class="tab-btn" id="tBtn2" onclick="openTab('pList', this)">📋 Tahrirlash / O‘chirish</button>
+          <button type="button" class="tab-btn" id="tBtn3" onclick="openTab('pCats', this)">📂 Ovqat turlari</button>
+          <button type="button" class="tab-btn" id="tBtn4" onclick="openTab('pLogo', this)">🖼️ Logo & Ma’lumot</button>
+          <button type="button" class="tab-btn" id="tBtn5" onclick="openTab('pPass', this)">🔐 Parol</button>
+        </div>
+
+        <div class="pane active" id="pAdd">
+          <input type="hidden" id="editIdx" value="-1" />
+          <label class="lbl">Taom nomi (O‘zbekcha — istalgan so‘z yoki ibora) *</label>
+          <input type="text" id="dNameUz" class="fld" placeholder="Masalan: Tandirda dimlangan qo‘y qovurg‘asi" />
+
+          <label class="lbl">Taom tavsifi (O‘zbekcha — katta gap ham bo‘ladi) *</label>
+          <textarea id="dDescUz" rows="3" class="fld" placeholder="Masalan: Ko‘mir va ziravorlar bilan uzoq dimlangan mayin go‘sht, sarimsoq va ko‘katlar bilan"></textarea>
+
+          <label class="lbl">Narxi *</label>
+          <input type="text" id="dPrice" class="fld" placeholder="Masalan: 85 000 so'm" />
+
+          <label class="lbl">Ovqat turi (Kategoriya)</label>
+          <select id="dCat" class="fld"></select>
+
+          <label class="lbl">Galereyadan rasm tanlash (katta hajmli rasm ham avtomatik ixchamlanadi)</label>
+          <label class="upload-zone">
+            📷 Galereyadan rasm tanlash
+            <input type="file" id="dFile" accept="image/*" style="display:none;" onchange="onDishFile(event)" />
+          </label>
+          <img id="dPreview" class="prev-img" alt="Preview" />
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" onclick="saveDishFastTranslate()" id="saveDishBtn" class="btn-gold" style="flex:1;">
+              ⚡ Barcha So‘zlarni 3 Tilga Tarjima Qilib Bazaga Saqlash
+            </button>
+            <button type="button" onclick="clearDishForm()" id="cancelEditBtn" class="back-btn" style="display:none;">Bekor</button>
+          </div>
+        </div>
+
+        <div class="pane" id="pList">
+          <div id="adminItemsContainer"></div>
+        </div>
+
+        <div class="pane" id="pCats">
+          <label class="lbl">Yangi ovqat turi nomi (O‘zbekcha) *</label>
+          <input type="text" id="newCatUz" class="fld" placeholder="Masalan: Milliy taomlar yoki Sovuq ichimliklar" />
+          <button type="button" onclick="addNewCategory()" id="addCatBtn" class="btn-gold" style="width:100%; margin-bottom:14px;">
+            ⚡ 3 Tilga Tarjima Qilib Bazaga Qo‘shish
+          </button>
+
+          <label class="lbl">Mavjud ovqat turlari</label>
+          <div id="adminCategoriesList"></div>
+        </div>
+
+        <div class="pane" id="pLogo">
+          <label class="lbl">Logotip (Galereyadan yuklash)</label>
+          <label class="upload-zone">
+            🖼️ Galereyadan logo tanlash
+            <input type="file" id="logoFile" accept="image/*" style="display:none;" onchange="onLogoFile(event)" />
+          </label>
+          <img id="logoPrev" class="prev-img" alt="Logo" />
+
+          <label class="lbl">Telefon raqam</label>
+          <input type="text" id="cfgPhone" class="fld" value="+998 77 629 99 99" />
+
+          <label class="lbl">Manzil / Lokatsiya matni</label>
+          <input type="text" id="cfgLoc" class="fld" value="Motrid krug, Metan zapravka" />
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" onclick="saveConfig()" class="btn-gold" style="flex:1;">💾 Bazaga Saqlash</button>
+            <button type="button" onclick="clearLogo()" class="btn-sm-del">Logoni o‘chirish</button>
+          </div>
+        </div>
+
+        <div class="pane" id="pPass">
+          <label class="lbl">Hozirgi parol</label>
+          <input type="password" id="pOld" class="fld" placeholder="Hozirgi parol" />
+          <label class="lbl">Yangi parol</label>
+          <input type="password" id="pNew" class="fld" placeholder="Yangi parol" />
+          <label class="lbl">Yangi parolni takrorlang</label>
+          <input type="password" id="pConf" class="fld" placeholder="Yangi parolni qayta kiriting" />
+          <button type="button" onclick="updateAdminPass()" class="btn-gold" style="width:100%;">🔐 Parolni Bazaga Saqlash</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Maryam Saray • Samarqand • +998 77 629 99 99
+  </footer>
+
+  <!-- FIREBASE COMPAT SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAApipAPxv5dOev0oIuEibDfd8sUrL0oTc",
+      authDomain: "maryam-saray-restaurant.firebaseapp.com",
+      databaseURL: "https://maryam-saray-restaurant-default-rtdb.firebaseio.com",
+      projectId: "maryam-saray-restaurant",
+      storageBucket: "maryam-saray-restaurant.firebasestorage.app",
+      messagingSenderId: "757734423534",
+      appId: "1:757734423534:web:088e2c240235a784066cff",
+      measurementId: "G-4M492C701Z"
+    };
+
+    const DB_PATH = "maryamSarayRestaurant";
+    const MAP_URL = "https://yandex.ru/maps/org/maryam_saray/91951135961";
+    const FALLBACK_DISH_IMG = "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80";
+
+    const UI_TEXT = {
+      uz: {
+        sub: "Premium Restoran",
+        navHome: "1. Portfolio",
+        navMenu: "2. Menyu",
+        navLoc: "3. Lokatsiya & Aloqa",
+        navAdmin: "4. Admin Panel",
+        tag: "MARYAM SARAY • SAMARQAND",
+        heroTitle: "Maryam Saray — Premium Restoran",
+        heroDesc: "Samarqand shahridagi sara go‘shtli taomlar, milliy va mangal taomlari maskani. Kerakli bo‘limni tanlang:",
+        enterMenuSub: "Taomlar ro‘yxati",
+        enterMenuTitle: "Menyuga kirish →",
+        lblPhone: "Qo‘ng‘iroq qilish",
+        lblLoc: "Lokatsiya (Xarita)",
+        menuTitle: "Shohona Menyu",
+        backHome: "← Portfolio oynasiga",
+        catAll: "Barchasi",
+        orderText: "Qo‘ng‘iroq",
+        locPageTitle: "📍 Lokatsiya va Aloqa",
+        lblAddressFull: "Manzil va mo‘ljal:",
+        lblPhoneFull: "Telefon raqam:",
+        lblHours: "Ish vaqti:",
+        valHours: "Har kuni: 10:00 — 23:00",
+        openYandexBtn: "🗺️ Yandex Xaritada Ochish"
+      },
+      ru: {
+        sub: "Премиум Ресторан",
+        navHome: "1. Портфолио",
+        navMenu: "2. Меню",
+        navLoc: "3. Локация и Контакты",
+        navAdmin: "4. Админ Панель",
+        tag: "MARYAM SARAY • САМАРКАНД",
+        heroTitle: "Maryam Saray — Премиум Ресторан",
+        heroDesc: "Отборные мясные блюда в Самарканде, блюда на мангале и национальная кухня. Выберите раздел:",
+        enterMenuSub: "Список блюд",
+        enterMenuTitle: "Открыть меню →",
+        lblPhone: "Позвонить",
+        lblLoc: "Локация (Карта)",
+        menuTitle: "Фирменное Меню",
+        backHome: "← На главную",
+        catAll: "Все",
+        orderText: "Позвонить",
+        locPageTitle: "📍 Локация и Контакты",
+        lblAddressFull: "Адрес и ориентир:",
+        lblPhoneFull: "Телефон:",
+        lblHours: "Режим работы:",
+        valHours: "Ежедневно: 10:00 — 23:00",
+        openYandexBtn: "🗺️ Открыть в Яндекс Картах"
+      },
+      en: {
+        sub: "Premium Restaurant",
+        navHome: "1. Portfolio",
+        navMenu: "2. Menu",
+        navLoc: "3. Location & Contact",
+        navAdmin: "4. Admin Panel",
+        tag: "MARYAM SARAY • SAMARKAND",
+        heroTitle: "Maryam Saray — Premium Restaurant",
+        heroDesc: "Select meat dishes, grill specialties, and fine dining in Samarkand. Choose a section below:",
+        enterMenuSub: "Full dish list",
+        enterMenuTitle: "Open Menu →",
+        lblPhone: "Call Now",
+        lblLoc: "Location (Map)",
+        menuTitle: "Signature Menu",
+        backHome: "← Back to Portfolio",
+        catAll: "All",
+        orderText: "Call",
+        locPageTitle: "📍 Location & Contact",
+        lblAddressFull: "Address & Landmark:",
+        lblPhoneFull: "Phone Number:",
+        lblHours: "Opening Hours:",
+        valHours: "Daily: 10:00 AM — 11:00 PM",
+        openYandexBtn: "🗺️ Open in Yandex Maps"
+      }
+    };
+
+    const DEFAULT_CATEGORIES = [
+      { id: "soup", names: { uz: "Sho‘rva & Suyuq", ru: "Супы и Горячее", en: "Soups & Hot" } },
+      { id: "meat", names: { uz: "Go‘shtli taomlar", ru: "Мясные блюда", en: "Meat Dishes" } },
+      { id: "kebab", names: { uz: "Shashlik & Mangal", ru: "Шашлык и Мангал", en: "Kebab & Grill" } },
+      { id: "salad", names: { uz: "Salatlar", ru: "Салаты", en: "Salads" } }
+    ];
+
+    const DEFAULT_DISHES = [
+      {
+        i18n: {
+          uz: { title: "Sho‘rva (Qo‘y go‘shtidan)", desc: "Issiq qo‘y go‘shti, kartoshka, sabzi va yangi ko‘katlar bilan." },
+          ru: { title: "Шурпа из баранины", desc: "Горячая шурпа с сочной бараниной, картофелем, морковью и зеленью." },
+          en: { title: "Lamb Shorva Soup", desc: "Warm broth with tender lamb, potatoes, carrots, and fresh herbs." }
+        },
+        price: "42 000 so'm",
+        cat: "soup",
+        img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        i18n: {
+          uz: { title: "Maryam Saray Ribeye Steyk", desc: "Maxsus ziravorlarda pishirilgan yumshoq mol go‘shti steyki." },
+          ru: { title: "Стейк Рибай Maryam Saray", desc: "Нежный говяжий стейк с фирменными специями." },
+          en: { title: "Maryam Saray Ribeye Steak", desc: "Tender beef ribeye seasoned with signature spices." }
+        },
+        price: "160 000 so'm",
+        cat: "meat",
+        img: FALLBACK_DISH_IMG
+      },
+      {
+        i18n: {
+          uz: { title: "Shohona Mangal Assorti", desc: "Go‘sht va mangalda pishirilgan sara shashliklar to‘plami." },
+          ru: { title: "Королевское Ассорти Мангал", desc: "Набор отборного шашлыка и мяса на мангале." },
+          en: { title: "Royal Grill Assortment", desc: "Selection of charcoal-grilled meats and skewers." }
+        },
+        price: "245 000 so'm",
+        cat: "kebab",
+        img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        i18n: {
+          uz: { title: "Firma Salati", desc: "Yangi sabzavotlar, ko‘katlar va maxsus sous bilan." },
+          ru: { title: "Фирменный Салат", desc: "Свежие овощи, зелень и фирменная заправка." },
+          en: { title: "Signature Salad", desc: "Fresh vegetables, greens, and house dressing." }
+        },
+        price: "45 000 so'm",
+        cat: "salad",
+        img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let lang = 'uz';
+    let currentCat = 'all';
+    let categories = JSON.parse(localStorage.getItem('msr_cats')) || DEFAULT_CATEGORIES;
+    let dishes = JSON.parse(localStorage.getItem('msr_dishes')) || DEFAULT_DISHES;
+    let config = JSON.parse(localStorage.getItem('msr_config')) || {
+      phone: "+998 77 629 99 99",
+      loc: "Motrid krug, Metan zapravka",
+      logo: "",
+      skipCodeUntilReload: false
+    };
+    let adminPass = localStorage.getItem('msr_pass') || "7777";
+    let sessionAuthorized = false;
+    let tempDishImg = "";
+    const translationCache = new Map();
+
+    let db = null;
+    let analytics = null;
+    let cloudConnected = false;
+    let lastDbError = "";
+    let lastRenderedSnapshot = "";
+
+    function setBadge(text) {
+      const el = document.getElementById('dbSyncBadge');
+      if (el) el.textContent = text;
+    }
+
+    function showDbHelp() {
+      if (lastDbError) {
+        alert(
+          "⚠️ Firebase xatosi: " + lastDbError +
+          "\n\nFirebase Console -> Realtime Database -> Rules bo‘limida:\n{\n  \"rules\": {\n    \".read\": true,\n    \".write\": true\n  }\n}"
+        );
+      } else {
+        alert(
+          "ℹ️ Baza holati: " + document.getElementById('dbSyncBadge').textContent +
+          "\nmaryam-saray-restaurant bazasi bilan sinxronizatsiya faol."
+        );
+      }
+    }
+
+    function connectFirebase() {
+      setBadge("Ulanmoqda...");
+      try {
+        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+        try {
+          if (typeof firebase.analytics === 'function') {
+            analytics = firebase.analytics(app);
+          }
+        } catch (_) {}
+
+        db = firebase.database(app);
+        cloudConnected = true;
+        setBadge("Firebase ●");
+
+        db.ref('.info/connected').on('value', (snap) => {
+          if (snap.val() === true) {
+            lastDbError = "";
+            setBadge("Firebase ●");
+          } else {
+            setBadge("Kutilmoqda...");
+          }
+        });
+
+        db.ref(DB_PATH).on('value', (snapshot) => {
+          const data = snapshot.val();
+          if (!data) {
+            saveStateToCloud(false);
+            return;
+          }
+
+          const nextCats = (Array.isArray(data.categories) && data.categories.length > 0) ? data.categories : categories;
+          const nextDishes = Array.isArray(data.dishes) ? data.dishes : dishes;
+          const nextConfig = (data.config && typeof data.config === 'object') ? { ...config, ...data.config } : config;
+          const nextPass = data.adminPass ? String(data.adminPass) : adminPass;
+
+          const sig = JSON.stringify({ c: nextCats, d: nextDishes, cfg: nextConfig, p: nextPass });
+          if (sig === lastRenderedSnapshot) return;
+          lastRenderedSnapshot = sig;
+
+          categories = nextCats;
+          dishes = nextDishes;
+          config = nextConfig;
+          adminPass = nextPass;
+
+          localStorage.setItem('msr_cats', JSON.stringify(categories));
+          localStorage.setItem('msr_dishes', JSON.stringify(dishes));
+          localStorage.setItem('msr_config', JSON.stringify(config));
+          localStorage.setItem('msr_pass', adminPass);
+
+          applyConfig();
+          renderCategoriesBar();
+          populateCategorySelect();
+          renderAdminCategoriesList();
+          renderDishes();
+        }, (err) => {
+          lastDbError = (err && (err.code || err.message)) || "Permission denied";
+          setBadge("Xato: " + lastDbError);
+        });
+      } catch (e) {
+        lastDbError = (e && e.message) || "Firebase ulanmadi";
+        setBadge("Local");
+      }
+    }
+
+    function saveStateToCloud(notifyUser = false) {
+      localStorage.setItem('msr_cats', JSON.stringify(categories));
+      localStorage.setItem('msr_dishes', JSON.stringify(dishes));
+      localStorage.setItem('msr_config', JSON.stringify(config));
+      localStorage.setItem('msr_pass', adminPass);
+
+      const cleanPayload = {
+        categories,
+        dishes,
+        config: {
+          phone: config.phone,
+          loc: config.loc,
+          logo: config.logo,
+          skipCodeUntilReload: config.skipCodeUntilReload
+        },
+        adminPass,
+        updatedAt: Date.now()
+      };
+
+      lastRenderedSnapshot = JSON.stringify({
+        c: categories,
+        d: dishes,
+        cfg: cleanPayload.config,
+        p: adminPass
+      });
+
+      if (cloudConnected && db) {
+        setBadge("Saqlanmoqda...");
+        db.ref(DB_PATH).set(cleanPayload)
+          .then(() => {
+            lastDbError = "";
+            setBadge("Firebase ✓");
+            if (notifyUser) alert("✅ Bazaga saqlandi!");
+          })
+          .catch((err) => {
+            lastDbError = (err && (err.code || err.message)) || "Write failed";
+            setBadge("Xato: " + lastDbError);
+            if (notifyUser) {
+              alert("❌ Bazaga yozishda xato: " + lastDbError);
+            }
+          });
+      } else if (notifyUser) {
+        alert("⚠️ Faqat brauzerga saqlandi (Firebase ulanmadi).");
+      }
+    }
+
+    function normalizeTelHref(rawPhone) {
+      const digits = String(rawPhone || "+998776299999").replace(/[^\d+]/g, '');
+      if (!digits) return "tel:+998776299999";
+      return "tel:" + (digits.startsWith('+') ? digits : '+' + digits);
+    }
+
+    function handlePhoneClick(event, anchorEl) {
+      const telHref = normalizeTelHref(config.phone);
+      const displayPhone = config.phone || "+998 77 629 99 99";
+      if (anchorEl) anchorEl.setAttribute('href', telHref);
+
+      try {
+        if (window.top && window.top !== window.self) {
+          window.top.location.href = telHref;
+          return false;
+        }
+      } catch (_) {}
+
+      let opened = false;
+      try {
+        const w = window.open(telHref, '_blank');
+        if (w) opened = true;
+      } catch (_) {}
+
+      if (!opened && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(displayPhone).catch(() => {});
+      }
+      return true;
+    }
+
+    function safeMapAction(e) {
+      try {
+        const popup = window.open(MAP_URL, '_blank', 'noopener,noreferrer');
+        if (popup) e.preventDefault();
+      } catch (_) {}
+    }
+
+    function splitTextIntoChunks(text, maxLen = 170) {
+      if (text.length <= maxLen) return [text];
+      const parts = text.split(/(?<=[.!?,\n;:])\s+/);
+      const chunks = [];
+      let current = "";
+      for (const part of parts) {
+        if ((current + " " + part).trim().length <= maxLen) {
+          current = (current + " " + part).trim();
+        } else {
+          if (current) chunks.push(current);
+          if (part.length > maxLen) {
+            for (let i = 0; i < part.length; i += maxLen) {
+              chunks.push(part.slice(i, i + maxLen));
+            }
+            current = "";
+          } else {
+            current = part;
+          }
+        }
+      }
+      if (current) chunks.push(current);
+      return chunks;
+    }
+
+    async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 2800) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { ...options, signal: controller.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function translateChunkAnyText(chunk, targetLang) {
+      const cacheKey = `${targetLang}::${chunk}`;
+      if (translationCache.has(cacheKey)) return translationCache.get(cacheKey);
+
+      const p1 = fetchJsonWithTimeout(
+        `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=uz|${targetLang}`,
+        {},
+        2800
+      ).then(d => {
+        const t = d?.responseData?.translatedText;
+        if (t && !t.toUpperCase().includes("MYMEMORY WARNING") && !t.toUpperCase().includes("QUERY LENGTH LIMIT")) {
+          return t.trim();
+        }
+        throw new Error("MyMemory unavailable");
+      });
+
+      const p2 = fetchJsonWithTimeout(
+        `https://lingva.ml/api/v1/uz/${targetLang}/${encodeURIComponent(chunk)}`,
+        {},
+        2800
+      ).then(d => {
+        if (d && typeof d.translation === "string" && d.translation.trim()) {
+          return d.translation.trim();
+        }
+        throw new Error("Lingva unavailable");
+      });
+
+      const p3 = fetchJsonWithTimeout(
+        `https://translate.googleapis.com/translate_a/single?client=gtx&sl=uz&tl=${targetLang}&dt=t&q=${encodeURIComponent(chunk)}`,
+        {},
+        2800
+      ).then(d => {
+        if (Array.isArray(d) && Array.isArray(d[0])) {
+          const joined = d[0].map(seg => Array.isArray(seg) ? seg[0] : "").join("").trim();
+          if (joined) return joined;
+        }
+        throw new Error("Google GTX unavailable");
+      });
+
+      try {
+        const winner = await Promise.any([p1, p2, p3]);
+        translationCache.set(cacheKey, winner);
+        return winner;
+      } catch (_) {
+        return chunk;
+      }
+    }
+
+    async function translateAllTextFast(rawText, targetLang) {
+      const trimmed = (rawText || "").trim();
+      if (!trimmed) return "";
+      const chunks = splitTextIntoChunks(trimmed, 170);
+      const translatedChunks = await Promise.all(
+        chunks.map(ch => translateChunkAnyText(ch, targetLang))
+      );
+      return translatedChunks.join(" ").replace(/\s+/g, " ").trim();
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view-screen').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const mapBtn = {
+        'view-portfolio': 'n-portfolio',
+        'view-menu': 'n-menu',
+        'view-location': 'n-location',
+        'view-admin': 'n-admin'
+      };
+      if (mapBtn[viewId]) document.getElementById(mapBtn[viewId]).classList.add('active');
+      document.getElementById('navLinks').classList.remove('open');
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (_) {}
+    }
+
+    function openAdminScreen() {
+      if (config.skipCodeUntilReload && sessionAuthorized) {
+        switchView('view-admin');
+        return;
+      }
+      const code = prompt("🔐 Admin panel kodini kiriting:");
+      if (code === adminPass) {
+        sessionAuthorized = true;
+        switchView('view-admin');
+      } else if (code !== null) {
+        alert("❌ Kod noto‘g‘ri!");
+      }
+    }
+
+    function exitAdminScreen() {
+      if (!config.skipCodeUntilReload) sessionAuthorized = false;
+      switchView('view-portfolio');
+    }
+
+    function toggleAuthPolicy() {
+      config.skipCodeUntilReload = !config.skipCodeUntilReload;
+      if (config.skipCodeUntilReload) sessionAuthorized = true;
+      saveStateToCloud(false);
+      renderAuthPolicyUI();
+    }
+
+    function renderAuthPolicyUI() {
+      const titleEl = document.getElementById('authModeTitle');
+      const descEl = document.getElementById('authModeDesc');
+      const btnEl = document.getElementById('authModeToggleBtn');
+
+      if (config.skipCodeUntilReload) {
+        titleEl.textContent = "🔓 Rejim: Sahifa yangilanguncha kod so‘ralmaydi";
+        descEl.textContent = "Hozirgi sessiyada admin oynalariga kod kiritmasdan o‘tasiz.";
+        btnEl.textContent = "Har safar kod so‘rashga o‘tish";
+      } else {
+        titleEl.textContent = "🔒 Rejim: Har safar kod so‘rash";
+        descEl.textContent = "Admin panelga har kirishda parol kiritiladi.";
+        btnEl.textContent = "Sahifa yangilanguncha kod so‘ramaslikka o‘tish";
+      }
+    }
+
+    function toggleDayNight() {
+      document.body.classList.toggle('day-mode');
+      const isDay = document.body.classList.contains('day-mode');
+      document.getElementById('themeToggleBtn').textContent = isDay ? '🌙' : '☀️';
+    }
+
+    function setLanguage(newLang) {
+      lang = newLang;
+      ['uz', 'ru', 'en'].forEach(l => {
+        document.getElementById('lang-' + l).classList.toggle('active', l === lang);
+      });
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (UI_TEXT[lang][k]) el.textContent = UI_TEXT[lang][k];
+      });
+      renderCategoriesBar();
+      populateCategorySelect();
+      renderDishes();
+      renderAdminCategoriesList();
+    }
+
+    function getCatLabel(catObj) {
+      if (!catObj) return "";
+      return catObj.names?.[lang] || catObj.names?.uz || catObj.id;
+    }
+
+    function renderCategoriesBar() {
+      const bar = document.getElementById('categoryTabsBar');
+      const allBtn = `<button type="button" class="cat-btn ${currentCat === 'all' ? 'active' : ''}" onclick="selectCat('all', this)">${UI_TEXT[lang].catAll}</button>`;
+      const catBtns = categories.map(c =>
+        `<button type="button" class="cat-btn ${currentCat === c.id ? 'active' : ''}" onclick="selectCat('${c.id}', this)">${getCatLabel(c)}</button>`
+      ).join('');
+      bar.innerHTML = allBtn + catBtns;
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById('dCat');
+      const prevVal = sel.value;
+      sel.innerHTML = categories.map(c => `<option value="${c.id}">${getCatLabel(c)}</option>`).join('');
+      if (categories.some(c => c.id === prevVal)) sel.value = prevVal;
+    }
+
+    async function addNewCategory() {
+      const uzName = document.getElementById('newCatUz').value.trim();
+      if (!uzName) return alert("Ovqat turi nomini kiriting!");
+
+      const btn = document.getElementById('addCatBtn');
+      const oldText = btn.textContent;
+      btn.textContent = "⚡ 3 tilga tarjima qilinmoqda...";
+      btn.disabled = true;
+
+      const [ruName, enName] = await Promise.all([
+        translateAllTextFast(uzName, 'ru'),
+        translateAllTextFast(uzName, 'en')
+      ]);
+
+      const id = "cat_" + Date.now();
+      categories.push({ id, names: { uz: uzName, ru: ruName, en: enName } });
+
+      btn.textContent = oldText;
+      btn.disabled = false;
+      document.getElementById('newCatUz').value = "";
+      renderCategoriesBar();
+      populateCategorySelect();
+      renderAdminCategoriesList();
+      saveStateToCloud(true);
+    }
+
+    function deleteCategory(catId) {
+      if (categories.length <= 1) return alert("Kamida 1 ta ovqat turi qolishi kerak!");
+      const catObj = categories.find(c => c.id === catId);
+      if (!confirm(`"${getCatLabel(catObj)}" turini o‘chirishni tasdiqlaysizmi?`)) return;
+
+      categories = categories.filter(c => c.id !== catId);
+      if (currentCat === catId) currentCat = 'all';
+
+      const fallbackCat = categories[0].id;
+      dishes = dishes.map(d => d.cat === catId ? { ...d, cat: fallbackCat } : d);
+
+      renderCategoriesBar();
+      populateCategorySelect();
+      renderAdminCategoriesList();
+      renderDishes();
+      saveStateToCloud(true);
+    }
+
+    function renderAdminCategoriesList() {
+      const box = document.getElementById('adminCategoriesList');
+      box.innerHTML = categories.map(c => `
+        <div class="list-row">
+          <div>
+            <strong style="display:block; font-size:14px;">${c.names.uz}</strong>
+            <span style="font-size:11.5px; color:var(--muted);">RU: ${c.names.ru} • EN: ${c.names.en}</span>
+          </div>
+          <button type="button" class="btn-sm-del" onclick="deleteCategory('${c.id}')">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    // Katta hajmli rasmlarni (10-20 MB+) xavfsiz ixchamlab, bazaga sig'adigan holga keltirish
+    async function compressLargeImageSafely(file, maxDim = 380, maxDataUrlChars = 180000) {
+      try {
+        let source = null;
+        let origW = maxDim;
+        let origH = maxDim;
+
+        if (typeof createImageBitmap === "function") {
+          try {
+            const bmp = await createImageBitmap(file);
+            source = bmp;
+            origW = bmp.width || maxDim;
+            origH = bmp.height || maxDim;
+          } catch (_) {
+            source = null;
+          }
+        }
+
+        if (!source) {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const fr = new FileReader();
+            fr.onload = () => resolve(fr.result);
+            fr.onerror = () => reject(new Error("FileReader error"));
+            fr.readAsDataURL(file);
+          });
+
+          const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = () => reject(new Error("Image decode error"));
+            el.src = dataUrl;
+          });
+
+          source = img;
+          origW = img.naturalWidth || img.width || maxDim;
+          origH = img.naturalHeight || img.height || maxDim;
+        }
+
+        const qualities = [0.65, 0.5, 0.38, 0.28];
+        const scales = [1, 0.78, 0.6];
+
+        for (const sc of scales) {
+          const targetMax = Math.max(160, Math.round(maxDim * sc));
+          let w = origW;
+          let h = origH;
+          if (w > h && w > targetMax) {
+            h = Math.max(1, Math.round((h * targetMax) / w));
+            w = targetMax;
+          } else if (h >= w && h > targetMax) {
+            w = Math.max(1, Math.round((w * targetMax) / h));
+            h = targetMax;
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = "#08143c";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(source, 0, 0, w, h);
+
+          for (const q of qualities) {
+            const out = canvas.toDataURL('image/jpeg', q);
+            if (out && out.startsWith('data:image/') && out.length <= maxDataUrlChars) {
+              if (source && typeof source.close === "function") source.close();
+              return out;
+            }
+          }
+        }
+
+        // Oxirgi zaxira: eng kichik o'lchamda qaytarish
+        const tinyCanvas = document.createElement('canvas');
+        tinyCanvas.width = 240;
+        tinyCanvas.height = 180;
+        const tctx = tinyCanvas.getContext('2d');
+        tctx.drawImage(source, 0, 0, 240, 180);
+        if (source && typeof source.close === "function") source.close();
+        return tinyCanvas.toDataURL('image/jpeg', 0.35);
+      } catch (_) {
+        return FALLBACK_DISH_IMG;
+      }
+    }
+
+    function applyConfig() {
+      const telHref = normalizeTelHref(config.phone);
+      document.getElementById('portalTelLink').setAttribute('href', telHref);
+      document.getElementById('portalTelText').textContent = config.phone;
+      document.getElementById('portalLocText').textContent = config.loc;
+      document.getElementById('detailLocText').textContent = "Samarqand, " + config.loc;
+      document.getElementById('detailTelLink').setAttribute('href', telHref);
+      document.getElementById('detailTelLink').textContent = "📞 " + config.phone;
+      document.getElementById('cfgPhone').value = config.phone;
+      document.getElementById('cfgLoc').value = config.loc;
+
+      const navBox = document.getElementById('navLogoBox');
+      const heroBox = document.getElementById('heroLogoBox');
+      const prev = document.getElementById('logoPrev');
+
+      if (config.logo) {
+        navBox.innerHTML = `<img src="${config.logo}" alt="Logo">`;
+        heroBox.innerHTML = `<img src="${config.logo}" alt="Logo">`;
+        prev.src = config.logo;
+        prev.style.display = 'block';
+      } else {
+        navBox.innerHTML = `<span class="logo-initials">MS</span>`;
+        heroBox.innerHTML = `<span>MS</span>`;
+        prev.style.display = 'none';
+      }
+      renderAuthPolicyUI();
+    }
+
+    function getDishLocalized(item) {
+      if (item.i18n && item.i18n[lang]) {
+        return {
+          title: item.i18n[lang].title || item.i18n.uz.title,
+          desc: item.i18n[lang].desc || item.i18n.uz.desc || ""
+        };
+      }
+      return { title: item.title || "", desc: item.desc || "" };
+    }
+
+    function renderDishes() {
+      const grid = document.getElementById('menuGrid');
+      const list = currentCat === 'all' ? dishes : dishes.filter(d => d.cat === currentCat);
+      const telHref = normalizeTelHref(config.phone);
+
+      grid.innerHTML = list.map((item) => {
+        const loc = getDishLocalized(item);
+        const safeImg = item.img || FALLBACK_DISH_IMG;
+        return `
+          <article class="dish-card">
+            <img class="dish-img" src="${safeImg}" alt="${loc.title}" onerror="this.onerror=null;this.src='${FALLBACK_DISH_IMG}';">
+            <div class="dish-body">
+              <div>
+                <h4>${loc.title}</h4>
+                <p>${loc.desc}</p>
+              </div>
+              <div class="dish-foot">
+                <span class="price">${item.price}</span>
+                <a href="${telHref}" onclick="return handlePhoneClick(event, this)" class="call-mini">📞 ${UI_TEXT[lang].orderText}</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderAdminList();
+    }
+
+    function selectCat(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderDishes();
+    }
+
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    function openTab(paneId, btn) {
+      document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(paneId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    async function onDishFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const prev = document.getElementById('dPreview');
+      prev.style.display = 'block';
+      prev.alt = "Rasm tayyorlanmoqda...";
+      const optimized = await compressLargeImageSafely(file, 380, 180000);
+      tempDishImg = optimized;
+      prev.src = optimized;
+      prev.style.display = 'block';
+    }
+
+    async function saveDishFastTranslate() {
+      const idx = parseInt(document.getElementById('editIdx').value, 10);
+      const nameUz = document.getElementById('dNameUz').value.trim();
+      const descUz = document.getElementById('dDescUz').value.trim();
+      const price = document.getElementById('dPrice').value.trim();
+      const cat = document.getElementById('dCat').value || (categories[0]?.id || 'meat');
+
+      if (!nameUz || !price) {
+        alert("Taom nomi va narxini kiriting!");
+        return;
+      }
+
+      const btn = document.getElementById('saveDishBtn');
+      const oldText = btn.textContent;
+      btn.textContent = "⚡ 3 tilga tarjima qilinib bazaga saqlanmoqda...";
+      btn.disabled = true;
+
+      const [nameRu, nameEn, descRu, descEn] = await Promise.all([
+        translateAllTextFast(nameUz, 'ru'),
+        translateAllTextFast(nameUz, 'en'),
+        translateAllTextFast(descUz, 'ru'),
+        translateAllTextFast(descUz, 'en')
+      ]);
+
+      const payload = {
+        i18n: {
+          uz: { title: nameUz, desc: descUz },
+          ru: { title: nameRu, desc: descRu },
+          en: { title: nameEn, desc: descEn }
+        },
+        price,
+        cat,
+        img: tempDishImg || (idx >= 0 ? dishes[idx].img : FALLBACK_DISH_IMG)
+      };
+
+      if (idx >= 0) dishes[idx] = payload;
+      else dishes.unshift(payload);
+
+      btn.textContent = oldText;
+      btn.disabled = false;
+      renderDishes();
+      clearDishForm();
+      saveStateToCloud(true);
+      switchView('view-menu');
+    }
+
+    function renderAdminList() {
+      const box = document.getElementById('adminItemsContainer');
+      box.innerHTML = dishes.map((item, idx) => {
+        const loc = getDishLocalized(item);
+        return `
+          <div class="list-row">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <img src="${item.img || FALLBACK_DISH_IMG}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_DISH_IMG}';">
+              <div style="overflow:hidden;">
+                <strong style="display:block; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${loc.title}</strong>
+                <span style="font-size:12px; color:var(--gold);">${item.price}</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" class="btn-sm-edit" onclick="startEditDish(${idx})">✏️</button>
+              <button type="button" class="btn-sm-del" onclick="removeDish(${idx})">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startEditDish(idx) {
+      const item = dishes[idx];
+      const uz = item.i18n?.uz || { title: item.title || "", desc: item.desc || "" };
+      document.getElementById('editIdx').value = idx;
+      document.getElementById('dNameUz').value = uz.title;
+      document.getElementById('dDescUz').value = uz.desc;
+      document.getElementById('dPrice').value = item.price;
+      document.getElementById('dCat').value = item.cat;
+      tempDishImg = item.img || "";
+
+      const prev = document.getElementById('dPreview');
+      if (item.img) {
+        prev.src = item.img;
+        prev.style.display = 'block';
+      }
+      document.getElementById('saveDishBtn').textContent = "💾 Yangilash (3 til + Baza)";
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      openTab('pAdd', document.getElementById('tBtn1'));
+    }
+
+    function removeDish(idx) {
+      if (confirm("Bu taomni o‘chirishni tasdiqlaysizmi?")) {
+        dishes.splice(idx, 1);
+        renderDishes();
+        saveStateToCloud(true);
+      }
+    }
+
+    function clearDishForm() {
+      document.getElementById('editIdx').value = "-1";
+      document.getElementById('dNameUz').value = "";
+      document.getElementById('dDescUz').value = "";
+      document.getElementById('dPrice').value = "";
+      document.getElementById('dFile').value = "";
+      document.getElementById('dPreview').style.display = 'none';
+      tempDishImg = "";
+      document.getElementById('saveDishBtn').textContent = "⚡ Barcha So‘zlarni 3 Tilga Tarjima Qilib Bazaga Saqlash";
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    async function onLogoFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const optimized = await compressLargeImageSafely(file, 240, 120000);
+      config.logo = optimized;
+      const prev = document.getElementById('logoPrev');
+      prev.src = optimized;
+      prev.style.display = 'block';
+    }
+
+    function saveConfig() {
+      config.phone = document.getElementById('cfgPhone').value.trim() || "+998 77 629 99 99";
+      config.loc = document.getElementById('cfgLoc').value.trim() || "Motrid krug, Metan zapravka";
+      applyConfig();
+      renderDishes();
+      saveStateToCloud(true);
+    }
+
+    function clearLogo() {
+      config.logo = "";
+      applyConfig();
+      saveStateToCloud(true);
+    }
+
+    function updateAdminPass() {
+      const oldV = document.getElementById('pOld').value;
+      const newV = document.getElementById('pNew').value.trim();
+      const confV = document.getElementById('pConf').value.trim();
+      if (oldV !== adminPass) return alert("❌ Hozirgi parol noto‘g‘ri!");
+      if (newV.length < 4) return alert("❌ Yangi parol kamida 4 belgidan iborat bo‘lsin!");
+      if (newV !== confV) return alert("❌ Parollar bir xil emas!");
+      adminPass = newV;
+      document.getElementById('pOld').value = "";
+      document.getElementById('pNew').value = "";
+      document.getElementById('pConf').value = "";
+      saveStateToCloud(true);
+    }
+
+    applyConfig();
+    renderCategoriesBar();
+    populateCategorySelect();
+    renderAdminCategoriesList();
+    renderDishes();
+    connectFirebase();
+  </script>
+</body>
+</html>
